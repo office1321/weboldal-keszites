@@ -1,1 +1,66 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caelum — Személyre Szóló Asztrológiai Elemzés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#06060F;
+  --ink2:#0E0E1F;
+  --card:#111128;
+  --card2:#16162E;
+  --gold:#BFA06A;
+  --gold-lt:#E2CFA0;
+  --gold-dim:rgba(191,160,106,0.15);
+  --amethyst:#7C6BAD;
+  --text:#C8BAA4;
+  --muted:#6A6058;
+  --white:#F2EBE0;
+  --border:rgba(191,160,106,0.14);
+  --border-h:rgba(191,160,106,0.38);
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:'Jost',sans-serif;font-size:15px;line-height:1.75;overflow-x:hidden}
 
+/* UTILITY */
+.serif{font-family:'Cormorant Garamond',serif}
+.gold{color:var(--gold)}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.2rem 3rem;
+  background:rgba(6,6,15,0.72);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.35rem;font-weight:400;letter-spacing:0.18em;
+  color:var(--gold-lt);text-transform:uppercase;text-decoration:none;
+}
+.nav-cta{
+  font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(191,160,106,0.4);
+  padding:0.5rem 1.4rem;text-decoration:none;
+  transition:background 0.25s,color 0.25s;cursor:pointer;background:transparent;
+  font-family:'Jost',sans-serif;
+}
+.nav-cta:hover{background:var(--gold);color:var(--ink)}
+@media(max-width:540px){nav{padding:1rem 1.2rem}}
+
+/* HERO */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:7rem 1.5rem 6rem;overflow:hidden;
+}
+canvas#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero-inner{position:relative;z-index:1;max-width:820px}
+.eyebrow{
+  font-size:10px;font-weight:500;letter-spacing:0.32em;text-transform:uppercase;
